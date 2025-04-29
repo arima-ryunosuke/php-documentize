@@ -275,6 +275,10 @@ if (!defined('ryunosuke\\Documentize\\JSON_BARE_AS_STRING')) {
     define('ryunosuke\\Documentize\\JSON_BARE_AS_STRING', -106);
 }
 
+if (!defined('ryunosuke\\Documentize\\JSON_OBJECT_HANDLER')) {
+    define('ryunosuke\\Documentize\\JSON_OBJECT_HANDLER', -107);
+}
+
 if (!defined('ryunosuke\\Documentize\\SI_UNITS')) {
     define('ryunosuke\\Documentize\\SI_UNITS', [
         -8 => ["y"],
