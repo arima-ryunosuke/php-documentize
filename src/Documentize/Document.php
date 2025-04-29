@@ -231,10 +231,13 @@ file_put_contents(' . var_export($outfile, true) . ', serialize([
         // 2パス目。階層構造のツリー化
         foreach (['class', 'interface', 'trait'] as $treekey) {
             $tree = &$hierarchies[$treekey];
-            array_walk($tree, $h = static function (&$target) use (&$h, &$tree) {
+            array_walk($tree, $h = function (&$target) use (&$h, &$tree) {
                 foreach ($target as $parent => &$children) {
-                    if (isset($tree[$parent])) {
-                        $children = $tree[$parent];
+                    if (!($parent[0] === '\\' || !$this->skip(['fqsen' => $parent], null, null))) {
+                        unset($target[$parent]);
+                    }
+                    elseif (isset($tree[$parent])) {
+                        $children = array_filter($tree[$parent], fn($child) => $child[0] === '\\' || !$this->skip(['fqsen' => $child], null, null), ARRAY_FILTER_USE_KEY);
                         $h($children);
                         unset($tree[$parent]);
                     }
